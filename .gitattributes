@@ -1,11 +1,11 @@
-* text=auto
+* text=auto eol=lf
 
 # Text
-*.html text eol=lf
-*.css  text eol=lf
-*.js   text eol=lf
-*.json text eol=lf
-*.svg  text eol=lf
+*.html text
+*.css  text
+*.js   text
+*.json text
+*.svg  text
 
 # Binary
 *.jpg -text

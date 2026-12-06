@@ -1,4 +1,5 @@
-# IDE
-.vs
-.vscode
-.idea
+# IDE and editor files
+/.vs/
+/.vscode/
+/.idea/
+/.zed/
