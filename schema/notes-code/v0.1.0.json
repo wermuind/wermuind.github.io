@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "ColorString": {
+      "type": "string", "minLength": 4,
+      "examples": ["#808080", "#ffffff16", "rgb(42, 42, 42)"]
+    },
+    "HighlightStyle": {
+      "type": "string",
+      "examples": ["#808080", "dark-yellow w:400 italic"]
+    }
+  },
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "description": "JSON Schema reference for editor support and validation",
+      "type": "string"
+    },
+    "id": {
+      "description": "Unique theme identifier (slug)",
+      "type": "string", "pattern": "^[a-z]+(?:-[a-z]+)*$",
+      "minLength": 4, "maxLength": 32
+    },
+    "name": {
+      "description": "Human-readable theme name",
+      "type": "string", "minLength": 2
+    },
+    "appearance": {
+      "description": "Intended appearance mode of the theme",
+      "type": "string", "enum": ["light", "dark"]
+    },
+    "palette": {
+      "description": "Named color values",
+      "type": "object", "additionalProperties": {"$ref": "#/$defs/ColorString"}
+    },
+    "style": {
+      "description": "Color settings for interface elements",
+      "type": "object",
+      "properties": {
+        "text": {
+          "description": "Default text color",
+          "$ref": "#/$defs/ColorString"
+        },
+        "background": {
+          "description": "Background color of code blocks",
+          "$ref": "#/$defs/ColorString"
+        }
+      },
+      "required": ["text", "background"],
+      "additionalProperties": false
+    },
+    "syntax": {
+      "description": "Style definitions for syntax highlighting",
+      "type": "object",
+      "additionalProperties": {"$ref": "#/$defs/HighlightStyle"}
+    }
+  },
+  "required": ["id", "name", "appearance", "style", "syntax"],
+  "additionalProperties": false
+}
